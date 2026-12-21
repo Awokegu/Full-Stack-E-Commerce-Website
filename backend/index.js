@@ -25,7 +25,12 @@ app.use(async (req, res, next) => {
         await connectDB();
         next();
     } catch (error) {
-        next(error);
+        console.error("Database connection failed:", error);
+        res.status(503).json({
+            message: "Database unavailable. Check the backend MONGODB_URI and database network access.",
+            error: true,
+            success: false
+        });
     }
 });
 

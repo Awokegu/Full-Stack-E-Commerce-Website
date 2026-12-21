@@ -41,7 +41,12 @@ const Login = () => {
                 body : JSON.stringify(data)
             })
 
-            const dataApi = await dataResponse.json()
+            let dataApi
+            try {
+                dataApi = await dataResponse.json()
+            } catch {
+                throw new Error(`Sign-in service returned HTTP ${dataResponse.status}. Check the backend deployment and its environment variables.`)
+            }
 
             if (!dataResponse.ok || dataApi.error) {
                 throw new Error(dataApi.message || "Login failed.")
