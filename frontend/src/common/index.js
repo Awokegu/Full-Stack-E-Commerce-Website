@@ -1,4 +1,10 @@
-const backendDomin = process.env.REACT_APP_BACKEND_URL//"http://localhost:8080"
+const backendDomin = process.env.REACT_APP_BACKEND_URL || (
+    process.env.NODE_ENV === "production" ? "" : "http://localhost:8080"
+)
+
+if (!backendDomin) {
+    throw new Error("REACT_APP_BACKEND_URL must be set to the deployed backend URL.")
+}
 
 const SummaryApi = {
     signUP : {

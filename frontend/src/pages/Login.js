@@ -31,31 +31,30 @@ const Login = () => {
     const handleSubmit = async(e) =>{
         e.preventDefault()
 
-        const dataResponse = await fetch(SummaryApi.signIn.url,{
-            method : SummaryApi.signIn.method,
-            credentials : 'include',
-            headers : {
-                "content-type" : "application/json"
-            },
-            body : JSON.stringify(data)
-        })
+        try {
+            const dataResponse = await fetch(SummaryApi.signIn.url,{
+                method : SummaryApi.signIn.method,
+                credentials : 'include',
+                headers : {
+                    "content-type" : "application/json"
+                },
+                body : JSON.stringify(data)
+            })
 
-        const dataApi = await dataResponse.json()
+            const dataApi = await dataResponse.json()
 
-        if(dataApi.success){
+            if (!dataResponse.ok || dataApi.error) {
+                throw new Error(dataApi.message || "Login failed.")
+            }
+
             toast.success(dataApi.message)
             navigate('/')
             fetchUserDetails()
             fetchUserAddToCart()
+        } catch (error) {
+            toast.error(error.message || "Unable to connect to the server.")
         }
-
-        if(dataApi.error){
-            toast.error(dataApi.message)
-        }
-
     }
-
-    console.log("data login",data)
     
   return (
     <section id='login'>
